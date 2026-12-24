@@ -80,9 +80,11 @@ apiRouter.get('/restrictions', (_req, res) => {
 // --- Validation endpoint ---
 
 apiRouter.post('/validate', (req, res) => {
-  const { regime, ageCategory, isFullDay, dailyConsumptions } = req.body;
+  const { regime, ageCategory, isFullDay, dailyConsumptions } = req.body ?? {};
 
-  if (!regime || !ageCategory || !dailyConsumptions || !Array.isArray(dailyConsumptions)) {
+  const isDay = (d: unknown) => typeof (d as { groups?: unknown } | null)?.groups === 'object' && (d as { groups: unknown }).groups !== null;
+
+  if (!regime || !ageCategory || !dailyConsumptions || !Array.isArray(dailyConsumptions) || !dailyConsumptions.every(isDay)) {
     res.status(400).json({ error: 'Missing required fields: regime, ageCategory, dailyConsumptions' });
     return;
   }

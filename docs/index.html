@@ -2866,6 +2866,10 @@
       }
     }
 
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
     function renderNutritionPopup(el, ingredientName) {
       if (el.querySelector('.off-popup')) {
         el.querySelector('.off-popup').remove();
@@ -2883,7 +2887,7 @@
         }
         popup.innerHTML = `
           <div style="font-size:.8rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.6rem;margin-top:.4rem;max-width:320px;">
-            <strong style="font-size:.85rem;">${d.name}</strong>
+            <strong style="font-size:.85rem;">${escapeHtml(d.name)}</strong>
             <span style="color:var(--text-muted);font-size:.7rem;display:block;">Zdroj: Open Food Facts (ODbL) — na 100 g</span>
             <table style="width:100%;font-size:.78rem;margin-top:.3rem;">
               <tr><td>Energie</td><td style="text-align:right;font-weight:600;">${d.energy_kcal ? Math.round(d.energy_kcal) + ' kcal' : '—'}</td></tr>
